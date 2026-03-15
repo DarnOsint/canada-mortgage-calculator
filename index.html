@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Free Canadian mortgage calculator with CMHC insurance, down payment validation, amortization schedule, stress test rate, and multiple payment frequencies. 100% browser-based, no sign-up required.">
+  <meta name="keywords" content="Canadian mortgage calculator, CMHC insurance, down payment, amortization, stress test, GDS, TDS, mortgage payment, biweekly, accelerated biweekly">
+  <title>Canadian Mortgage Calculator 2025 | Free CMHC Insurance & Payment Estimator</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Canadian Mortgage Calculator</h1>
+      <p class="subtitle">CMHC Insurance &bull; Amortization Schedule &bull; Stress Test</p>
+    </header>
+
+    <main>
+      <form id="mortgage-form" autocomplete="off">
+        <div class="form-grid">
+          <!-- Home Price -->
+          <div class="form-group">
+            <label for="home-price">Home Price</label>
+            <div class="input-wrapper currency">
+              <span class="prefix">$</span>
+              <input type="text" id="home-price" inputmode="decimal" placeholder="500,000" required>
+            </div>
+          </div>
+
+          <!-- Down Payment -->
+          <div class="form-group">
+            <label for="down-payment">Down Payment</label>
+            <div class="input-row">
+              <div class="input-wrapper currency flex-grow">
+                <span class="prefix" id="dp-prefix">$</span>
+                <input type="text" id="down-payment" inputmode="decimal" placeholder="25,000" required>
+              </div>
+              <select id="dp-mode" aria-label="Down payment mode">
+                <option value="dollar">$</option>
+                <option value="percent">%</option>
+              </select>
+            </div>
+            <span class="helper" id="dp-helper"></span>
+          </div>
+
+          <!-- Interest Rate -->
+          <div class="form-group">
+            <label for="interest-rate">Interest Rate</label>
+            <div class="input-wrapper percent">
+              <input type="text" id="interest-rate" inputmode="decimal" placeholder="5.00" required>
+              <span class="suffix">%</span>
+            </div>
+          </div>
+
+          <!-- Amortization -->
+          <div class="form-group">
+            <label for="amortization">Amortization Period</label>
+            <select id="amortization">
+              <option value="5">5 years</option>
+              <option value="10">10 years</option>
+              <option value="15">15 years</option>
+              <option value="20">20 years</option>
+              <option value="25" selected>25 years</option>
+              <option value="30">30 years</option>
+            </select>
+          </div>
+
+          <!-- Payment Frequency -->
+          <div class="form-group">
+            <label for="frequency">Payment Frequency</label>
+            <select id="frequency">
+              <option value="monthly">Monthly (12/yr)</option>
+              <option value="biweekly">Biweekly (26/yr)</option>
+              <option value="weekly">Weekly (52/yr)</option>
+              <option value="accelerated-biweekly">Accelerated Biweekly (26/yr)</option>
+            </select>
+          </div>
+        </div>
+
+        <button type="submit" id="calc-btn">Calculate</button>
+      </form>
+
+      <!-- Errors -->
+      <div id="error-box" class="error-box hidden"></div>
+
+      <!-- Results -->
+      <section id="results" class="results hidden">
+        <h2>Results</h2>
+
+        <div class="result-grid">
+          <div class="result-card">
+            <span class="result-label">CMHC Insurance</span>
+            <span class="result-value" id="res-cmhc">—</span>
+          </div>
+          <div class="result-card">
+            <span class="result-label">Total Mortgage</span>
+            <span class="result-value" id="res-mortgage">—</span>
+          </div>
+          <div class="result-card highlight">
+            <span class="result-label" id="res-payment-label">Monthly Payment</span>
+            <span class="result-value" id="res-payment">—</span>
+          </div>
+          <div class="result-card">
+            <span class="result-label">Total Interest</span>
+            <span class="result-value" id="res-interest">—</span>
+          </div>
+          <div class="result-card">
+            <span class="result-label">Total Cost</span>
+            <span class="result-value" id="res-total">—</span>
+          </div>
+          <div class="result-card">
+            <span class="result-label">Stress Test Rate</span>
+            <span class="result-value" id="res-stress">—</span>
+          </div>
+        </div>
+
+        <!-- Amortization Summary -->
+        <h3>Amortization Summary</h3>
+        <div class="table-wrap">
+          <table id="amort-table">
+            <thead>
+              <tr>
+                <th>Year</th>
+                <th>Principal Paid</th>
+                <th>Interest Paid</th>
+                <th>Remaining Balance</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p>&copy; 2025 DarnOsint &middot; MIT License &middot; 100% client-side — your data never leaves your browser.</p>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
